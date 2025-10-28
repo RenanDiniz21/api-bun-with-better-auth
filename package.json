@@ -1,15 +1,27 @@
 {
-  "name": "app",
-  "version": "1.0.50",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "bun run --watch src/index.ts"
-  },
-  "dependencies": {
-    "elysia": "latest"
-  },
-  "devDependencies": {
-    "bun-types": "latest"
-  },
-  "module": "src/index.js"
+	"name": "app",
+	"version": "1.0.50",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"dev": "bun run --watch src/index.ts",
+		"db:generate": "bun --env-file .env --bun drizzle-kit generate",
+		"db:migrate": "bun --env-file .env --bun drizzle-kit migrate",
+		"db:studio": "bun --env-file .env --bun drizzle-kit studio",
+		"lint": "biome check .",
+		"format": "biome format"
+	},
+	"dependencies": {
+		"@elysiajs/openapi": "^1.4.2",
+		"better-auth": "^1.3.11",
+		"drizzle-orm": "^0.44.5",
+		"elysia": "latest",
+		"pg": "^8.16.3",
+		"postgres": "^3.4.7",
+		"zod": "^4.1.9"
+	},
+	"devDependencies": {
+		"bun-types": "latest",
+		"drizzle-kit": "^0.31.4"
+	},
+	"module": "src/index.js"
 }
